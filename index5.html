@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JUST STREET</title>
+
+<style>
+:root{
+  --bg:#000;
+  --w:#ffffff;
+  --g1:#e6e6e6;
+  --g2:#b5b5b5;
+  --g3:#6a6a6a;
+  --g4:#1f1f1f;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--w);
+  overflow-x:hidden;
+}
+
+/* ===== JAPANESE SIDE DECOR (stronger but still minimal) ===== */
+
+.side{
+  position:fixed;
+  top:0;
+  width:180px;
+  height:100vh;
+  opacity:0.5;
+  pointer-events:none;
+  z-index:0;
+}
+
+.left{left:0;}
+.right{right:0; transform:scaleX(-1);}
+
+.side svg{
+  width:100%;
+  height:100%;
+}
+
+.side line,
+.side path,
+.side circle{
+  stroke:#2b2b2b;
+  fill:#111;
+}
+
+/* fade edges */
+.side::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right, #000, transparent);
+}
+
+.right::after{
+  background:linear-gradient(to left, #000, transparent);
+}
+
+/* ===== HERO ===== */
+
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+
+.logo{
+  font-size:76px;
+  font-weight:900;
+  letter-spacing:14px;
+  transform:skewX(-14deg);
+  color:var(--w);
+}
+
+.subtitle{
+  margin-top:10px;
+  font-size:11px;
+  letter-spacing:10px;
+  color:var(--g2);
+}
+
+.desc{
+  margin-top:20px;
+  max-width:420px;
+  font-size:13px;
+  color:var(--g2);
+  line-height:1.6;
+}
+
+.btns{
+  margin-top:40px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.btn{
+  border:1px solid var(--g2);
+  padding:12px 18px;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  background:transparent;
+  color:var(--w);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover{
+  background:var(--w);
+  color:#000;
+}
+
+/* ===== SECTION ===== */
+
+section{
+  max-width:900px;
+  margin:auto;
+  padding:120px 20px;
+  position:relative;
+  z-index:2;
+}
+
+h2{
+  font-size:12px;
+  letter-spacing:12px;
+  color:var(--g3);
+  margin-bottom:40px;
+}
+
+/* ===== PRODUCT ===== */
+
+.product{
+  border:1px solid var(--g4);
+  background:#0a0a0a;
+  padding:40px;
+}
+
+/* CLEAN JAPANESE PRODUCT CARD */
+.preview{
+  height:190px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:30px;
+  background:#050505;
+  border:1px solid #222;
+  position:relative;
+  overflow:hidden;
+}
+
+/* subtle diagonal japan tech line */
+.preview::before{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:repeating-linear-gradient(
+    120deg,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 6px,
+    transparent 10px
+  );
+  transform:rotate(10deg);
+}
+
+/* ===== IMPORTANT FIX: REAL BLACK STICKER ===== */
+
+.sticker-wrap{
+  position:relative;
+  z-index:2;
+  padding:16px 28px;
+  background:#000;           /* <- TRUE BLACK */
+  border:1px solid #fff;     /* contrast frame */
+  box-shadow:0 0 25px rgba(255,255,255,0.08);
+}
+
+.sticker{
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:8px;
+  transform:skewX(-14deg);
+  color:#fff;               /* ALWAYS WHITE TEXT */
+}
+
+/* ===== COLORS ===== */
+
+.colors{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+.color{
+  padding:8px 12px;
+  border:1px solid #555;
+  font-size:11px;
+  cursor:pointer;
+  text-transform:uppercase;
+  color:#aaa;
+}
+
+.active{
+  background:#fff;
+  color:#000;
+  border-color:#fff;
+}
+
+.price{
+  margin-top:20px;
+  font-size:18px;
+  font-weight:bold;
+  color:#fff;
+}
+
+/* ===== SOCIAL ===== */
+
+.socials a{
+  display:flex;
+  margin:12px 0;
+  color:#aaa;
+  font-size:12px;
+  letter-spacing:3px;
+  transition:.2s;
+}
+
+.socials a:hover{
+  color:#fff;
+  transform:translateX(4px);
+}
+
+footer{
+  text-align:center;
+  padding:60px 20px;
+  border-top:1px solid #222;
+  color:#666;
+  font-size:11px;
+  letter-spacing:6px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== SIDE JAPANESE GRAPHICS ===== -->
+
+<div class="side left">
+<svg viewBox="0 0 200 1000">
+  <!-- sakura -->
+  <circle cx="60" cy="120" r="5"/>
+  <circle cx="90" cy="180" r="3"/>
+
+
+ircle cx="40" cy="260" r="4"/>
+  <circle cx="80" cy="340" r="5"/>
+
+  <!-- snake -->
+  <path d="M120,100 C60,160 160,220 100,280 C40,340 140,400 90,460 C40,520 140,600 90,700"
+        stroke="#2b2b2b"
+        stroke-width="3"
+        fill="none"/>
+</svg>
+</div>
+
+<div class="side right">
+<svg viewBox="0 0 200 1000">
+  <circle cx="60" cy="140" r="5"/>
+  <circle cx="90" cy="220" r="3"/>
+  <circle cx="40" cy="300" r="4"/>
+  <circle cx="80" cy="380" r="5"/>
+
+  <path d="M120,120 C60,180 160,240 100,300 C40,360 140,420 90,500 C40,580 140,660 90,740"
+        stroke="#2b2b2b"
+        stroke-width="3"
+        fill="none"/>
+</svg>
+</div>
+
+<!-- ===== HERO ===== -->
+
+<div class="hero">
+  <div class="logo">JUST STREET</div>
+  <div class="subtitle">DRIFT • STREET • CULTURE</div>
+  <div class="desc">Мерч для тех, кто живет боком</div>
+
+  <div class="btns">
+    <button class="btn" onclick="scrollToProduct()">BUY</button>
+    <a class="btn" href="https://www.instagram.com/just.streett?igsh=MTZ5bTFzZzMyM3BqZg==" target="_blank">INSTAGRAM</a>
+    <a class="btn" href="https://youtube.com/@just_street?si=60oTyf0xE7icgUQ8" target="_blank">YOUTUBE</a>
+  </div>
+</div>
+
+<!-- ===== PRODUCT ===== -->
+
+<section id="product">
+<h2>STICKER DROP</h2>
+
+<div class="product">
+
+  <div class="preview">
+    <div class="sticker-wrap">
+      <div id="sticker" class="sticker">JUST STREET</div>
+    </div>
+  </div>
+
+  <div style="color:#aaa;font-size:13px;">
+    Drift / monochrome / garage style sticker
+  </div>
+
+  <div class="colors">
+    <div class="color active" onclick="setColor('white', this)">white</div>
+    <div class="color" onclick="setColor('black', this)">black</div>
+  </div>
+
+  <div class="price">350 ₽</div>
+
+  <button class="btn" style="margin-top:20px;width:100%" onclick="order()">
+    ORDER TELEGRAM
+  </button>
+
+</div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+
+<section>
+<h2>ABOUT</h2>
+<p style="color:#aaa;line-height:1.7;">
+JUST STREET — drift & street culture project inspired by Japanese automotive garage aesthetics.
+</p>
+</section>
+
+<!-- ===== SOCIAL ===== -->
+
+<section class="socials">
+<h2>SOCIALS</h2>
+
+<a href="https://www.instagram.com/just.streett?igsh=MTZ5bTFzZzMyM3BqZg==" target="_blank">INSTAGRAM</a>
+<a href="https://youtube.com/@just_street?si=60oTyf0xE7icgUQ8" target="_blank">YOUTUBE</a>
+<a href="https://t.me/+2dLLFwA9vPxjNDM6" target="_blank">TELEGRAM</a>
+
+</section>
+
+<footer>
+JUST STREET © 2025
+</footer>
+
+<script>
+const TG = "https://t.me/+2dLLFwA9vPxjNDM6";
+
+function setColor(type, el){
+  document.querySelectorAll(".color").forEach(c=>c.classList.remove("active"));
+  el.classList.add("active");
+
+  const s = document.getElementById("sticker");
+
+  if(type === "white"){
+    s.style.color = "#fff";
+  } else {
+    s.style.color = "#fff"; // keep readable ALWAYS
+  }
+}
+
+function order(){
+  window.open(TG + "?text=" + encodeURIComponent("Хочу заказать наклейку JUST STREET"), "_blank");
+}
+
+function scrollToProduct(){
+  document.getElementById("product").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html> <c
+
+
+
+
